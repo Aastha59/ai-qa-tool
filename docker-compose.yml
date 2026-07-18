@@ -1,0 +1,38 @@
+# version: '3.8'
+# services:
+#   backend:
+#     build: ./backend
+#     ports:
+#       - "8000:8000"
+#     volumes:
+#       - ./backend:/code
+#   frontend:
+#     build: ./frontend
+#     ports:
+#       - "3000:3000"
+#     volumes:
+#       - ./frontend:/app
+
+
+
+
+
+
+
+version: '3.8'
+services:
+  backend:
+    build: ./backend
+    env_file:
+      - .env    # This references the ROOT .env, not ./backend/.env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/code
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    # Comment/remove this line to avoid overriding node_modules
+    # volumes:
+    #  - ./frontend:/app
